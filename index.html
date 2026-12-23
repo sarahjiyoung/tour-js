@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지역별 관광정보 조회</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>대한민국 지역별 관광정보</h1>
+    <p>지역을 선택하면 관광지 이미지 목록이 표시되며, 마지막 선택 기록이 Firebase에 저장됩니다.</p>
+  </header>
+
+  <main class="container">
+    <!-- 지역 선택 컨트롤 영역 -->
+    <section class="control-panel">
+      <label for="area-select">지역 선택:</label>
+      <select id="area-select">
+        <option value="">-- 지역을 선택하세요 --</option>
+        <option value="1">서울</option>
+        <option value="2">인천</option>
+        <option value="3">대전</option>
+        <option value="4">대구</option>
+        <option value="5">광주</option>
+        <option value="6">부산</option>
+        <option value="7">울산</option>
+        <option value="8">세종특별자치시</option>
+        <option value="31">경기도</option>
+        <option value="32">강원특별자치도</option>
+        <option value="33">충청북도</option>
+        <option value="34">충청남도</option>
+        <option value="35">경상북도</option>
+        <option value="36">경상남도</option>
+        <option value="37">전북특별자치도</option>
+        <option value="38">전라남도</option>
+        <option value="39">제주도</option>
+      </select>
+      <span id="status-message" class="status-message"></span>
+    </section>
+
+    <!-- 시각화된 목록 뷰 영역 (초기에는 숨김 처리) -->
+    <section id="result-section" class="result-section hidden">
+      <div class="result-header">
+        <h2 id="result-title">관광정보 목록</h2>
+        <span id="result-count" class="badge">0건</span>
+      </div>
+      <div id="tour-list" class="card-grid"></div>
+    </section>
+  </main>
+
+  <!-- ES Module 방식으로 app.js 로드 -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
